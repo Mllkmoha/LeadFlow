@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { PageTransition } from "@/components/layout/page-transition";
+import { gradientFor } from "@/lib/avatar";
 
 import { DeleteContactButton } from "./delete-contact-button";
 import { NotesSection } from "./notes-section";
@@ -18,23 +19,6 @@ import {
   Phone,
   Users,
 } from "lucide-react";
-
-const avatarGradients = [
-  "from-violet-500 to-indigo-500",
-  "from-sky-500 to-cyan-400",
-  "from-emerald-500 to-teal-400",
-  "from-amber-500 to-orange-500",
-  "from-rose-500 to-pink-500",
-  "from-fuchsia-500 to-purple-500",
-];
-
-function gradientFor(id: string) {
-  let hash = 0;
-  for (const char of id) {
-    hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  }
-  return avatarGradients[hash % avatarGradients.length];
-}
 
 type ContactDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -101,13 +85,13 @@ export default async function ContactDetailsPage({
               <span
                 className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                   {
-                    NEW: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
+                    NEW: "bg-[var(--stage-new-tint)] text-[var(--stage-new)]",
                     CONTACTED:
-                      "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+                      "bg-[var(--stage-contacted-tint)] text-[var(--stage-contacted)]",
                     INTERESTED:
-                      "bg-violet-500/10 text-violet-700 dark:text-violet-400",
+                      "bg-[var(--stage-interested-tint)] text-[var(--stage-interested)]",
                     CONVERTED:
-                      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+                      "bg-[var(--stage-converted-tint)] text-[var(--stage-converted)]",
                   }[contact.status] ?? "bg-muted"
                 }`}
               >
